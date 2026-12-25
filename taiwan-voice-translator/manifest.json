@@ -1,7 +1,7 @@
 {
   "name": "대만 번체 번역기",
   "short_name": "대만번역",
-  "description": "한국어로 말하면 대만 번체 중국어(繁體中文)로 번역해 주는 여행용 음성 번역기",
+  "description": "한국어로 말하면 대만 번체 중국어(繁體中文)로, 사진을 찍으면 번체 중국어를 한국어로 번역해 주는 여행용 번역기",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -34,6 +34,21 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "사진으로 번역",
+      "short_name": "사진 번역",
+      "description": "사진을 찍어 번체 중국어를 한국어로 번역",
+      "url": "./?mode=photo",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
  * 앱 셸은 캐시 우선(오프라인에서도 열리고 자주 쓰는 말 사용 가능),
  * 번역 API 등 외부 요청은 그대로 네트워크로 보냄(네트워크 우선).
  */
-const CACHE = 'taiwan-voice-translator-v2';
+const CACHE = 'taiwan-voice-translator-v3';
 const SHELL = [
   './',
   './index.html',

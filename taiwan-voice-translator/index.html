@@ -290,6 +290,114 @@
     white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Mode tabs (말하기 / 사진) */
+  .mode-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--fill); border-radius: 18px; padding: 5px;
+  }
+  .mode-tab {
+    appearance: none; border: 0; background: transparent; color: var(--quiet);
+    min-height: 50px; border-radius: 14px; padding: 4px 6px;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-size: 15px; font-weight: 800; cursor: pointer;
+    transition: background 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+  }
+  .mode-tab:active { transform: scale(.97); }
+  .mode-tab small { font-size: 11px; font-weight: 700; opacity: .72; }
+  .mode-tab.active { background: var(--card); color: var(--text); box-shadow: 0 2px 10px rgb(0 0 0 / .10); }
+  .mode-tab.active small { color: var(--blue); opacity: 1; }
+  .mode-tab .glyph { width: 20px; height: 20px; }
+
+  .hidden { display: none !important; }
+  .photo-only { display: none; }
+  body.mode-photo .photo-only { display: flex; flex-direction: column; gap: 14px; }
+  body.mode-photo .voice-only { display: none !important; }
+  body.mode-photo .wrap { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+
+  /* Photo mode */
+  .photo-btns { display: flex; flex-direction: column; gap: 8px; }
+  .photo-big-btn {
+    appearance: none; border: 0; cursor: pointer; width: 100%; min-height: 64px;
+    border-radius: 16px; padding: 0 18px;
+    background: linear-gradient(160deg, #3B82F6, #1D4ED8); color: #fff;
+    font-size: 19px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 20px rgb(37 99 235 / .30);
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .photo-big-btn:active { transform: scale(.98); }
+  .photo-big-btn:disabled { opacity: .55; }
+  .photo-big-btn .glyph { width: 26px; height: 26px; }
+  .photo-album-btn { min-height: 52px; font-size: 16px; }
+  .photo-album-btn .glyph { width: 20px; height: 20px; }
+  .photo-tip { font-size: 12.5px; color: var(--quiet); line-height: 1.5; margin: 10px 2px 0; }
+  .photo-opt {
+    display: flex; align-items: center; gap: 8px; margin: 10px 2px 0;
+    font-size: 13px; color: var(--text); cursor: pointer; line-height: 1.4;
+  }
+  .photo-opt input { width: 20px; height: 20px; accent-color: var(--blue); flex: 0 0 auto; margin: 0; }
+  .photo-privacy { font-size: 11.5px; color: var(--faint); line-height: 1.5; margin: 8px 2px 0; }
+
+  .photo-preview-wrap {
+    border-radius: var(--radius-part); overflow: hidden; background: var(--fill);
+    display: flex; justify-content: center;
+  }
+  .photo-preview-wrap img { display: block; max-width: 100%; max-height: 46vh; object-fit: contain; }
+  .photo-progress { margin-top: 12px; }
+  .photo-progress-label { font-size: 13px; font-weight: 700; color: var(--blue); line-height: 1.45; margin-bottom: 6px; }
+  .photo-progress-track { height: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; position: relative; }
+  .photo-progress-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, #3B82F6, #60A5FA); transition: width 200ms ease-out;
+  }
+  .photo-progress.indeterminate .photo-progress-fill { width: 40%; animation: pslide 1.2s ease-in-out infinite; }
+  @keyframes pslide { 0% { margin-left: -40%; } 100% { margin-left: 100%; } }
+  .photo-status { font-size: 13px; line-height: 1.5; color: var(--quiet); min-height: 19px; margin-top: 10px; }
+  .photo-status.err { color: var(--danger); font-weight: 600; }
+  .photo-status.ok { color: var(--ok); font-weight: 600; }
+  .photo-retry-row { margin-top: 8px; }
+  .photo-retry-row .btn { width: 100%; }
+
+  #ocrText { min-height: 108px; }
+
+  .photo-result-list { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
+  .p-row { border-top: 1px solid rgb(255 255 255 / .10); padding-top: 10px; }
+  .p-row:first-child { border-top: 0; padding-top: 0; }
+  .p-ko {
+    font-size: clamp(18px, 4.8vw, 22px); font-weight: 800; line-height: 1.35;
+    color: #FFFFFF; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .p-ko.pending { color: rgb(255 255 255 / .45); font-weight: 600; }
+  .p-ko.err { color: #FCA5A5; font-size: 14px; font-weight: 600; }
+  .p-zh-row { display: flex; align-items: flex-start; gap: 6px; margin-top: 3px; }
+  .p-zh {
+    font-size: 14px; color: rgb(255 255 255 / .68); line-height: 1.45; flex: 1;
+    word-break: break-word; cursor: pointer; user-select: text; -webkit-user-select: text;
+  }
+  .p-speak {
+    appearance: none; border: 0; background: rgb(255 255 255 / .12); color: #BFDBFE;
+    width: 32px; height: 32px; border-radius: 10px; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; margin: -4px 0;
+  }
+  .p-speak .glyph { width: 17px; height: 17px; }
+  .p-speak:active { transform: scale(.94); }
+
+  .photo-result-actions { flex-wrap: wrap; }
+  .photo-result-actions .btn { flex: 1 1 auto; padding: 0 10px; font-size: 13.5px; }
+
+  .p-overlay-body { justify-content: flex-start; text-align: left; overflow-y: auto; gap: 16px; padding: 8px 0; }
+  .p-ov-item { width: 100%; border-bottom: 1px solid rgb(255 255 255 / .10); padding-bottom: 12px; cursor: pointer; }
+  .p-ov-item:last-child { border-bottom: 0; }
+  .p-ov-zh { font-size: clamp(30px, 8vw, 54px); font-weight: 800; line-height: 1.25; word-break: break-word; }
+  .p-ov-ko { font-size: clamp(16px, 4.4vw, 21px); color: #BFDBFE; font-weight: 700; line-height: 1.45; margin-top: 4px; word-break: keep-all; }
+
+  .update-bar {
+    display: none; width: 100%; text-align: left; appearance: none; border: 0;
+    background: var(--blue-soft); color: var(--blue); border-radius: var(--radius-part);
+    padding: 10px 13px; font-size: 13px; font-weight: 700; line-height: 1.4; cursor: pointer;
+  }
+  .update-bar.show { display: block; }
 </style>
 </head>
 <body>
@@ -302,13 +410,15 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M6.22 6.22a.75.75 0 0 1 1.06 0L12 10.94l4.72-4.72a.75.75 0 1 1 1.06 1.06L13.06 12l4.72 4.72a.75.75 0 1 1-1.06 1.06L12 13.06l-4.72 4.72a.75.75 0 0 1-1.06-1.06L10.94 12 6.22 7.28a.75.75 0 0 1 0-1.06Z"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 4.5h5a.75.75 0 0 1 .75.75V6h3a.75.75 0 0 1 0 1.5h-.8l-.72 11.06A2 2 0 0 1 14.74 20.5H9.26a2 2 0 0 1-1.99-1.94L6.55 7.5h-.8a.75.75 0 0 1 0-1.5h3v-.75a.75.75 0 0 1 .75-.75Zm-1.44 3 .69 11c.02.27.24.5.51.5h5.48c.27 0 .49-.23.51-.5l.69-11H8.06ZM10.25 9.9a.6.6 0 0 1 .6.6l.15 6.4a.6.6 0 0 1-1.2.03l-.15-6.4a.6.6 0 0 1 .6-.63Zm3.5 0a.6.6 0 0 1 .6.63l-.15 6.4a.6.6 0 0 1-1.2-.03l.15-6.4a.6.6 0 0 1 .6-.6Z"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5a.75.75 0 0 1 .75.75v8.44l2.72-2.72a.75.75 0 1 1 1.06 1.06l-4 4a.75.75 0 0 1-1.06 0l-4-4a.75.75 0 1 1 1.06-1.06l2.72 2.72V4.25A.75.75 0 0 1 12 3.5ZM4.5 15.5a.75.75 0 0 1 .75.75v1.5c0 .69.56 1.25 1.25 1.25h11c.69 0 1.25-.56 1.25-1.25v-1.5a.75.75 0 0 1 1.5 0v1.5A2.75 2.75 0 0 1 17.5 20.5h-11a2.75 2.75 0 0 1-2.75-2.75v-1.5a.75.75 0 0 1 .75-.75Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 4.25a1 1 0 0 0-.83.45L7.7 6.25H5.5A2.5 2.5 0 0 0 3 8.75v8.5A2.5 2.5 0 0 0 5.5 19.75h13a2.5 2.5 0 0 0 2.5-2.5v-8.5a2.5 2.5 0 0 0-2.5-2.5h-2.2l-.97-1.55a1 1 0 0 0-.83-.45h-5Zm2.5 13a4.25 4.25 0 1 1 0-8.5 4.25 4.25 0 0 1 0 8.5Zm0-1.5a2.75 2.75 0 1 0 0-5.5 2.75 2.75 0 0 0 0 5.5Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path fill="currentColor" d="M5.5 4.5h13A2.5 2.5 0 0 1 21 7v10a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17V7a2.5 2.5 0 0 1 2.5-2.5Zm0 1.5A1 1 0 0 0 4.5 7v7.19l3.72-3.72a1 1 0 0 1 1.41 0l4.1 4.1 1.97-1.97a1 1 0 0 1 1.41 0l2.39 2.39V7a1 1 0 0 0-1-1h-13Zm3.25 4.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"/></symbol>
 </svg>
 
 <div class="wrap">
   <div class="header">
     <div>
       <h1 class="header-title">대만 번체 번역기</h1>
-      <div class="header-sub">한국어로 말하면 → 繁體中文</div>
+      <div class="header-sub" id="headerSub">한국어로 말하면 → 繁體中文</div>
     </div>
     <button class="install-btn" id="installBtn" type="button" aria-label="홈 화면에 설치">
       <svg class="glyph" aria-hidden="true"><use href="#i-download"></use></svg>
@@ -316,9 +426,22 @@
     </button>
   </div>
 
+  <div class="mode-tabs" role="tablist" aria-label="번역 방법 선택">
+    <button class="mode-tab active" id="tabVoice" type="button" role="tab" aria-selected="true">
+      <svg class="glyph" aria-hidden="true"><use href="#i-mic"></use></svg>
+      말하기 <small>한→중</small>
+    </button>
+    <button class="mode-tab" id="tabPhoto" type="button" role="tab" aria-selected="false">
+      <svg class="glyph" aria-hidden="true"><use href="#i-camera"></use></svg>
+      사진 <small>중→한</small>
+    </button>
+  </div>
+
+  <button class="update-bar" id="updateBar" type="button">새 버전이 나왔어요. 눌러서 새로고침해 주세요.</button>
+
   <div class="offline-bar" id="offlineBar">지금 오프라인 상태예요. 자주 쓰는 말은 그대로 쓸 수 있지만, 새 문장 번역은 인터넷이 필요해요.</div>
 
-  <div class="result-card" id="resultCard">
+  <div class="result-card voice-only" id="resultCard">
     <div class="result-label"><span class="dot-live" id="dotLive"></span><span id="resultLabel">繁體中文 · 탭하면 크게 보여요</span></div>
     <div class="result-ko" id="resKo">한국어로 말하거나 입력해 보세요</div>
     <div class="result-zh" id="resZh" role="button" tabindex="0" aria-label="크게 보기">不用袋子，謝謝。</div>
@@ -339,9 +462,9 @@
       </button>
     </div>
   </div>
-  <div class="status-bar" id="statusMsg" role="status" aria-live="polite"></div>
+  <div class="status-bar voice-only" id="statusMsg" role="status" aria-live="polite"></div>
 
-  <div class="card input-area">
+  <div class="card input-area voice-only">
     <textarea id="koInput" placeholder="여기에 직접 입력하거나, 키보드의 🎤 버튼으로 말해도 돼요" rows="3" aria-label="한국어 입력"></textarea>
     <div class="input-hint">아래 큰 파란 버튼을 한 번 누르고 한국어로 말하면, 말을 마칠 때 자동으로 번체 중국어로 바뀌어요.</div>
     <div class="input-row">
@@ -350,7 +473,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card voice-only">
     <div class="section-head">
       <h2 class="section-title">자주 쓰는 말</h2>
       <span class="header-sub">눌러서 바로 보여주기</span>
@@ -359,7 +482,7 @@
     <div class="phrase-list" id="phraseList"></div>
   </div>
 
-  <div class="card">
+  <div class="card voice-only">
     <div class="section-head">
       <h2 class="section-title">최근 번역</h2>
       <button class="chip" id="clearHistoryBtn" type="button">전체 비우기</button>
@@ -367,10 +490,83 @@
     <div class="phrase-list" id="historyList"></div>
   </div>
 
+  <div class="photo-only" id="photoPanel">
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">📷 사진으로 번역</h2>
+        <span class="header-sub">중국어 간판·메뉴판 → 한국어</span>
+      </div>
+      <div class="photo-btns">
+        <button class="photo-big-btn" id="cameraBtn" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#i-camera"></use></svg>
+          <span>사진 찍기</span>
+        </button>
+        <button class="btn btn-fill photo-album-btn" id="albumBtn" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#i-image"></use></svg>
+          <span>앨범에서 고르기</span>
+        </button>
+      </div>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+      <input type="file" id="albumInput" accept="image/*" hidden>
+      <div class="photo-tip">💡 세로 글씨보다 가로로 바짝 찍으면 더 잘 읽혀요.</div>
+      <label class="photo-opt"><input type="checkbox" id="enhanceChk" checked> 글자가 더 또렷하게 보이도록 자동 보정하기</label>
+      <div class="photo-privacy">사진은 서버로 보내지 않아요. 이 휴대폰 안에서 글자를 읽고, 읽어 낸 중국어 글자만 한국어 번역을 위해 구글 번역으로 보내요.</div>
+    </div>
+
+    <div class="card hidden" id="previewCard">
+      <div class="section-head">
+        <h2 class="section-title">고른 사진</h2>
+        <button class="chip" id="removePhotoBtn" type="button">사진 지우기</button>
+      </div>
+      <div class="photo-preview-wrap">
+        <img id="photoPreview" alt="고른 사진 미리보기">
+      </div>
+      <div class="photo-progress hidden" id="photoProgress">
+        <div class="photo-progress-label" id="progressLabel"></div>
+        <div class="photo-progress-track"><div class="photo-progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="photo-status" id="photoStatus" role="status" aria-live="polite"></div>
+      <div class="photo-retry-row hidden" id="photoRetryRow">
+        <button class="btn btn-key" id="retryOcrBtn" type="button">다시 시도</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="ocrCard">
+      <div class="section-head">
+        <h2 class="section-title">읽어 낸 중국어 (고칠 수 있어요)</h2>
+      </div>
+      <textarea id="ocrText" placeholder="사진에서 읽은 글자가 여기에 나와요. 잘못 읽은 글자가 있으면 여기서 고친 뒤 다시 번역을 눌러 주세요." rows="4" aria-label="인식된 중국어 원문"></textarea>
+      <div class="input-hint">글자가 조금 틀렸다면 여기서 고친 뒤 <b>다시 번역</b>을 눌러 주세요. 직접 입력해도 돼요.</div>
+      <div class="input-row">
+        <button class="btn btn-fill" id="ocrClearBtn" type="button">지우기</button>
+        <button class="btn btn-key" id="retranslateBtn" type="button">다시 번역</button>
+      </div>
+    </div>
+
+    <div class="result-card hidden" id="photoResultCard">
+      <div class="result-label"><span id="photoResultLabel">한국어 번역</span></div>
+      <div class="photo-result-list" id="photoResultList"></div>
+      <div class="result-actions photo-result-actions">
+        <button class="btn btn-on-dark" id="photoSpeakBtn" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#i-sound"></use></svg>
+          <span id="photoSpeakLabel">원문 읽어주기</span>
+        </button>
+        <button class="btn btn-on-dark" id="photoCopyBtn" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#i-copy"></use></svg>
+          <span>복사</span>
+        </button>
+        <button class="btn btn-white" id="photoShowBtn" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#i-expand"></use></svg>
+          원문 크게 보기
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div class="footer-note">주소만 알면 누구나 로그인 없이 쓸 수 있어요 · 공유해도 좋아요</div>
 </div>
 
-<div class="dock" id="dock">
+<div class="dock voice-only" id="dock">
   <div class="mic-hint" id="micHint">누르고 한국어로 말하세요</div>
   <button class="mic-btn" id="micBtn" type="button" aria-pressed="false" aria-label="음성 입력 시작">
     <svg class="glyph" aria-hidden="true"><use href="#i-mic"></use></svg>
@@ -395,6 +591,23 @@
       <span id="ovSpeakLabel">읽어주기</span>
     </button>
     <button class="btn btn-white" id="ovDone" type="button">닫기</button>
+  </div>
+</div>
+
+<div class="overlay" id="pOverlay" aria-hidden="true">
+  <div class="overlay-top">
+    <div class="overlay-ko" id="pOvKo">원문 크게 보기 · 원문을 누르면 읽어줘요</div>
+    <button class="overlay-close" id="pOvClose" type="button" aria-label="닫기">
+      <svg class="glyph" aria-hidden="true"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+  <div class="overlay-body p-overlay-body" id="pOvBody"></div>
+  <div class="overlay-actions">
+    <button class="btn btn-on-dark" id="pOvSpeak" type="button">
+      <svg class="glyph" aria-hidden="true"><use href="#i-sound"></use></svg>
+      <span id="pOvSpeakLabel">원문 읽어주기</span>
+    </button>
+    <button class="btn btn-white" id="pOvDone" type="button">닫기</button>
   </div>
 </div>
 
@@ -485,7 +698,17 @@
   var overlay = $("overlay"), ovKo = $("ovKo"), ovZh = $("ovZh"), ovPinyin = $("ovPinyin"), ovReading = $("ovReading");
   var ovClose = $("ovClose"), ovDone = $("ovDone"), ovSpeak = $("ovSpeak"), ovSpeakLabel = $("ovSpeakLabel");
   var installBtn = $("installBtn"), sheetBack = $("sheetBack"), sheetClose = $("sheetClose");
-  var offlineBar = $("offlineBar"), toastEl = $("toast");
+  var offlineBar = $("offlineBar"), toastEl = $("toast"), updateBar = $("updateBar"), headerSub = $("headerSub");
+  var tabVoice = $("tabVoice"), tabPhoto = $("tabPhoto");
+  var cameraBtn = $("cameraBtn"), albumBtn = $("albumBtn"), cameraInput = $("cameraInput"), albumInput = $("albumInput");
+  var enhanceChk = $("enhanceChk"), photoPreview = $("photoPreview"), previewCard = $("previewCard");
+  var photoProgress = $("photoProgress"), progressLabel = $("progressLabel"), progressFill = $("progressFill");
+  var photoStatus = $("photoStatus"), photoRetryRow = $("photoRetryRow"), retryOcrBtn = $("retryOcrBtn");
+  var removePhotoBtn = $("removePhotoBtn"), ocrCard = $("ocrCard"), ocrText = $("ocrText");
+  var ocrClearBtn = $("ocrClearBtn"), retranslateBtn = $("retranslateBtn");
+  var photoResultCard = $("photoResultCard"), photoResultList = $("photoResultList"), photoResultLabel = $("photoResultLabel");
+  var photoSpeakBtn = $("photoSpeakBtn"), photoSpeakLabel = $("photoSpeakLabel"), photoCopyBtn = $("photoCopyBtn"), photoShowBtn = $("photoShowBtn");
+  var pOverlay = $("pOverlay"), pOvBody = $("pOvBody"), pOvClose = $("pOvClose"), pOvDone = $("pOvDone"), pOvSpeak = $("pOvSpeak"), pOvSpeakLabel = $("pOvSpeakLabel");
 
   var current = { ko: "봉투는 필요 없어요, 감사합니다.", zh: "不用袋子，謝謝。", pinyin: "Bùyòng dàizi, xièxie.", reading: "부용 따이즈, 시에시에." };
   var activeCat = "편의점";
@@ -495,7 +718,7 @@
   // ── helpers ───────────────────────────────────────────────────────────────
   function setStatus(msg, cls) {
     statusMsg.textContent = msg || "";
-    statusMsg.className = "status-bar" + (cls ? " " + cls : "");
+    statusMsg.className = "status-bar voice-only" + (cls ? " " + cls : "");
   }
   var toastTimer = null;
   function toast(msg) {
@@ -909,6 +1132,7 @@
   function stopSpeaking() {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     if (speaking) setSpeakState(false);
+    if (photoSpeaking) setPhotoSpeakUi(false);
   }
   function speakCurrent() {
     if (!current.zh) { setStatus("먼저 번역할 문장을 만들어 주세요.", "err"); return; }
@@ -1134,12 +1358,627 @@
   window.addEventListener("offline", syncOnline);
   syncOnline();
 
-  // ── service worker ──────────────────────────────────────────────────────
+  // ── mode switch: 말하기(한→중) / 사진(중→한) ──────────────────────────────
+  var MODE_KEY = "tvt_mode_v1";
+  var mode = "voice";
+  function setMode(m) {
+    mode = m === "photo" ? "photo" : "voice";
+    document.body.classList.toggle("mode-photo", mode === "photo");
+    tabVoice.classList.toggle("active", mode === "voice");
+    tabPhoto.classList.toggle("active", mode === "photo");
+    tabVoice.setAttribute("aria-selected", mode === "voice" ? "true" : "false");
+    tabPhoto.setAttribute("aria-selected", mode === "photo" ? "true" : "false");
+    headerSub.textContent = mode === "photo" ? "중국어 간판·메뉴판 사진 → 한국어" : "한국어로 말하면 → 繁體中文";
+    if (mode === "voice" && photoSpeaking) stopPhotoSpeak();
+    try { localStorage.setItem(MODE_KEY, mode); } catch (e) {}
+  }
+  tabVoice.addEventListener("click", function () {
+    if (listening) { suppressTranslate = true; stopListening(); }
+    stopPhotoSpeak();
+    closePhotoOverlay();
+    setMode("voice");
+  });
+  tabPhoto.addEventListener("click", function () {
+    if (listening) { suppressTranslate = true; stopListening(); }
+    stopSpeaking();
+    setMode("photo");
+  });
+
+  // ── photo mode: 사진 → OCR(브라우저 안 Tesseract.js) → 한국어 번역 ───────────
+  var TESS_VER = "5.1.1";
+  var TESS_CORE_VER = "5.1.1";
+  // 1순위: 빠른 번체 중국어 모델(약 1.7MB) / 2순위: CDN이 다를 때 대비
+  var OCR_SOURCES = [
+    { base: "https://cdn.jsdelivr.net/npm", langPath: "https://tessdata.projectnaptha.com/4.0.0_fast" },
+    { base: "https://unpkg.com", langPath: "https://cdn.jsdelivr.net/npm/@tesseract.js-data/chi_tra@1.0.0/4.0.0_best_int" }
+  ];
+  var ocrSourceIdx = 0, ocrWorker = null, ocrBusy = false, ocrWarm = false;
+  var lastPhotoFile = null, lastPreparedCanvas = null, photoObjectUrl = null;
+  var photoResult = { lines: [] };
+  var photoTranslating = false;
+  var zhCache = {};
+
+  function setPhotoStatus(msg, cls) {
+    photoStatus.textContent = msg || "";
+    photoStatus.className = "photo-status" + (cls ? " " + cls : "");
+  }
+  function showPhotoProgress(on) {
+    photoProgress.classList.toggle("hidden", !on);
+  }
+  function setPhotoProgress(pct, label) {
+    if (label != null) progressLabel.textContent = label;
+    if (pct == null) {
+      photoProgress.classList.add("indeterminate");
+      progressFill.style.width = "";
+    } else {
+      photoProgress.classList.remove("indeterminate");
+      progressFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+  }
+  function setPhotoBusyUi(busy) {
+    cameraBtn.disabled = busy;
+    albumBtn.disabled = busy;
+    enhanceChk.disabled = busy;
+    retryOcrBtn.disabled = busy;
+    removePhotoBtn.disabled = busy;
+    retranslateBtn.disabled = busy || photoTranslating;
+  }
+
+  // ── image: 크기 줄이기(장변 1600px) + EXIF 회전 반영 + 흑백·대비·샤프 보정 ──
+  function enhanceCanvas(ctx, w, h) {
+    try {
+      var img = ctx.getImageData(0, 0, w, h);
+      var d = img.data;
+      var n = w * h;
+      var gray = new Uint8ClampedArray(n);
+      var hist = new Uint32Array(256);
+      for (var i = 0, p = 0; i < n; i++, p += 4) {
+        var g = (d[p] * 299 + d[p + 1] * 587 + d[p + 2] * 114) / 1000 | 0;
+        gray[i] = g; hist[g]++;
+      }
+      var lo = 0, hi = 255, acc = 0, cut = n * 0.01;
+      for (var v = 0; v < 256; v++) { acc += hist[v]; if (acc >= cut) { lo = v; break; } }
+      acc = 0;
+      for (var v2 = 255; v2 >= 0; v2--) { acc += hist[v2]; if (acc >= cut) { hi = v2; break; } }
+      if (hi - lo < 24) { lo = 0; hi = 255; }
+      var range = hi - lo;
+      var lut = new Uint8ClampedArray(256);
+      for (var k = 0; k < 256; k++) {
+        var x = (k - lo) / range;
+        x = x < 0 ? 0 : x > 1 ? 1 : x;
+        lut[k] = Math.round(255 * Math.pow(x, 0.9));
+      }
+      var out = new Uint8ClampedArray(n);
+      for (var y = 0; y < h; y++) {
+        var row = y * w;
+        for (var x2 = 0; x2 < w; x2++) {
+          var idx = row + x2;
+          var c = lut[gray[idx]];
+          var val = c;
+          if (x2 > 0 && x2 < w - 1 && y > 0 && y < h - 1) {
+            var up = lut[gray[idx - w]], dn = lut[gray[idx + w]], lf = lut[gray[idx - 1]], rt = lut[gray[idx + 1]];
+            var sharp = c * 5 - up - dn - lf - rt;
+            val = c + (sharp - c) * 0.55;
+          }
+          out[idx] = val;
+        }
+      }
+      for (var j = 0, q = 0; j < n; j++, q += 4) {
+        var gv = out[j];
+        d[q] = gv; d[q + 1] = gv; d[q + 2] = gv; d[q + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+    } catch (e) {}
+  }
+
+  function prepareCanvas(file, enhance) {
+    return new Promise(function (resolve, reject) {
+      var MAX = 1600;
+      function fromBitmap(bmp) {
+        var w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+        if (!w || !h) { reject(new Error("bad image")); return; }
+        var scale = Math.min(1, MAX / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var canvas = document.createElement("canvas");
+        canvas.width = cw; canvas.height = ch;
+        var ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(bmp, 0, 0, cw, ch);
+        if (enhance) enhanceCanvas(ctx, cw, ch);
+        if (bmp && typeof bmp.close === "function") { try { bmp.close(); } catch (e) {} }
+        resolve(canvas);
+      }
+      function loadViaImg() {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () { fromBitmap(img); URL.revokeObjectURL(url); };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode failed")); };
+        img.src = url;
+      }
+      if (typeof createImageBitmap === "function") {
+        createImageBitmap(file, { imageOrientation: "from-image" }).then(fromBitmap).catch(function () {
+          createImageBitmap(file).then(fromBitmap).catch(function () { loadViaImg(); });
+        });
+      } else {
+        loadViaImg();
+      }
+    });
+  }
+
+  // ── OCR engine loading (Tesseract.js via CDN) ────────────────────────────
+  function loadScriptOnce(src, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      var done = false;
+      var timer = setTimeout(function () { if (done) return; done = true; s.remove(); reject(new Error("timeout")); }, timeoutMs || 20000);
+      s.src = src; s.async = true;
+      s.onload = function () { if (done) return; done = true; clearTimeout(timer); resolve(); };
+      s.onerror = function () { if (done) return; done = true; clearTimeout(timer); s.remove(); reject(new Error("load failed")); };
+      document.head.appendChild(s);
+    });
+  }
+  function ensureTesseract() {
+    if (window.Tesseract && typeof window.Tesseract.createWorker === "function") return Promise.resolve();
+    return loadScriptOnce("https://cdn.jsdelivr.net/npm/tesseract.js@" + TESS_VER + "/dist/tesseract.min.js", 20000)
+      .catch(function () { return loadScriptOnce("https://unpkg.com/tesseract.js@" + TESS_VER + "/dist/tesseract.min.js", 20000); });
+  }
+  function ocrLogger(m) {
+    if (!m) return;
+    var st = String(m.status || "");
+    var pct = Math.max(0, Math.min(100, Math.round((m.progress || 0) * 100)));
+    if (st.indexOf("loading language") >= 0) {
+      setPhotoProgress(pct, "처음 한 번만 글자 인식 파일(중국어)을 받고 있어요… " + pct + "% · 한 번 받으면 다음부터는 바로 돼요");
+    } else if (st.indexOf("recognizing") >= 0) {
+      setPhotoProgress(pct, "사진에서 글자를 읽고 있어요… " + pct + "%");
+    } else if (st.indexOf("tesseract") >= 0 || st.indexOf("initializ") >= 0) {
+      setPhotoProgress(pct || null, "글자 인식 준비 중이에요…");
+    }
+  }
+  function getOcrWorker() {
+    if (ocrWorker) return Promise.resolve(ocrWorker);
+    return ensureTesseract().then(function () {
+      var src = OCR_SOURCES[ocrSourceIdx];
+      var timeout = new Promise(function (_, rej) { setTimeout(function () { rej(new Error("ocr-timeout")); }, 90000); });
+      var mk = window.Tesseract.createWorker("chi_tra", 1, {
+        workerPath: src.base + "/tesseract.js@" + TESS_VER + "/dist/worker.min.js",
+        corePath: src.base + "/tesseract.js-core@" + TESS_CORE_VER,
+        langPath: src.langPath,
+        logger: ocrLogger
+      });
+      return Promise.race([mk, timeout]).then(function (w) { ocrWorker = w; ocrWarm = true; return w; });
+    }).catch(function (err) {
+      if (ocrSourceIdx < OCR_SOURCES.length - 1) {
+        ocrSourceIdx++;
+        return getOcrWorker();
+      }
+      throw err;
+    });
+  }
+
+  function autoGrowOcr() {
+    try {
+      ocrText.style.height = "auto";
+      ocrText.style.height = Math.min(340, Math.max(108, ocrText.scrollHeight + 4)) + "px";
+    } catch (e) {}
+  }
+
+  function normalizeOcrText(raw) {
+    var t = String(raw || "").replace(/\r/g, "").slice(0, 3000);
+    var lines = t.split("\n").map(function (l) { return l.replace(/[ \t\u3000]+/g, " ").trim(); });
+    lines = lines.filter(function (l) { return l.length > 0 && /[\u4e00-\u9fffA-Za-z0-9]/.test(l); });
+    return lines.join("\n");
+  }
+
+  function handlePhotoFile(file) {
+    if (!file) return;
+    if (file.type && !/^image\//.test(file.type)) {
+      setPhotoStatus("사진 파일이 아니에요. 사진을 다시 골라 주세요.", "err");
+      return;
+    }
+    if (photoSpeaking) stopPhotoSpeak();
+    lastPhotoFile = file;
+    if (photoObjectUrl) { try { URL.revokeObjectURL(photoObjectUrl); } catch (e) {} }
+    photoObjectUrl = URL.createObjectURL(file);
+    photoPreview.src = photoObjectUrl;
+    previewCard.classList.remove("hidden");
+    ocrCard.classList.add("hidden");
+    photoResultCard.classList.add("hidden");
+    photoResultList.innerHTML = "";
+    photoResult = { lines: [] };
+    photoRetryRow.classList.add("hidden");
+    setPhotoStatus("");
+    try { previewCard.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    runOcrForCurrentPhoto();
+  }
+
+  function runOcrForCurrentPhoto() {
+    if (!lastPhotoFile || ocrBusy) return;
+    ocrBusy = true;
+    photoRetryRow.classList.add("hidden");
+    ocrCard.classList.add("hidden");
+    photoResultCard.classList.add("hidden");
+    photoResultList.innerHTML = "";
+    photoResult = { lines: [] };
+    setPhotoBusyUi(true);
+    setPhotoStatus("사진을 준비하고 있어요…");
+    showPhotoProgress(true);
+    setPhotoProgress(null, "사진을 준비하고 있어요…");
+    prepareCanvas(lastPhotoFile, enhanceChk.checked).then(function (canvas) {
+      lastPreparedCanvas = canvas;
+      setPhotoStatus("글자 인식 준비 중이에요…");
+      if (!ocrWarm) setPhotoProgress(null, "처음 한 번만 글자 인식 준비를 하고 있어요… 잠시만 기다려 주세요");
+      else setPhotoProgress(null, "사진에서 글자를 읽고 있어요…");
+      return getOcrWorker();
+    }).then(function (worker) {
+      setPhotoProgress(null, "사진에서 글자를 읽고 있어요…");
+      return worker.recognize(lastPreparedCanvas);
+    }).then(function (res) {
+      var text = normalizeOcrText(res && res.data ? res.data.text : "");
+      showPhotoProgress(false);
+      ocrBusy = false;
+      setPhotoBusyUi(false);
+      ocrCard.classList.remove("hidden");
+      ocrText.value = text;
+      autoGrowOcr();
+      if (!text || !/[\u4e00-\u9fffA-Za-z0-9]/.test(text)) {
+        setPhotoStatus("글자를 찾지 못했어요. 밝은 곳에서 글자가 크게 보이게 다시 찍거나, 아래 입력창에 직접 입력해 보세요.", "err");
+        photoRetryRow.classList.remove("hidden");
+        return;
+      }
+      setPhotoStatus("글자를 읽었어요. 한국어로 번역하는 중…");
+      translatePhotoText(text);
+    }).catch(function () {
+      showPhotoProgress(false);
+      ocrBusy = false;
+      setPhotoBusyUi(false);
+      if (ocrWorker) { try { ocrWorker.terminate(); } catch (e) {} ocrWorker = null; ocrWarm = false; }
+      photoRetryRow.classList.remove("hidden");
+      ocrCard.classList.remove("hidden");
+      if (!navigator.onLine) {
+        setPhotoStatus("인터넷이 끊겨 있어요. 글자 인식 파일을 처음 받을 때는 연결이 필요해요. 연결된 뒤 '다시 시도'를 눌러 주세요.", "err");
+      } else {
+        setPhotoStatus("사진에서 글자를 읽지 못했어요. 잠시 뒤 '다시 시도'를 누르거나, 아래 입력창에 직접 입력해 보세요.", "err");
+      }
+    });
+  }
+
+  // ── 번체 중국어 → 한국어 번역 (L, 다단계 공개 엔드포인트) ────────────────
+  function viaGtxZhKo(text) {
+    var url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-TW&tl=ko&dt=t&q=" + encodeURIComponent(text);
+    return fetchWithTimeout(url, 9000).then(function (r) {
+      if (!r.ok) throw new Error("gtx " + r.status);
+      return r.json();
+    }).then(function (d) {
+      var parts = (d && d[0]) || [];
+      var out = "";
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i] && typeof parts[i][0] === "string") out += parts[i][0];
+      }
+      out = out.trim();
+      if (!out) throw new Error("gtx empty");
+      return out;
+    });
+  }
+  function viaClients5ZhKo(text) {
+    var url = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=zh-TW&tl=ko&q=" + encodeURIComponent(text);
+    return fetchWithTimeout(url, 9000).then(function (r) {
+      if (!r.ok) throw new Error("clients5 " + r.status);
+      return r.json();
+    }).then(function (d) {
+      var out = "";
+      if (Array.isArray(d)) {
+        if (typeof d[0] === "string") out = d.join(" ");
+        else if (Array.isArray(d[0])) out = d.map(function (x) { return Array.isArray(x) ? x.join(" ") : String(x); }).join(" ");
+      }
+      out = String(out || "").trim();
+      if (!out) throw new Error("clients5 empty");
+      return out;
+    });
+  }
+  function viaMyMemoryZhKo(text) {
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=" + encodeURIComponent("zh-TW|ko");
+    return fetchWithTimeout(url, 9000).then(function (r) {
+      if (!r.ok) throw new Error("mymemory " + r.status);
+      return r.json();
+    }).then(function (d) {
+      var out = d && d.responseData ? String(d.responseData.translatedText || "") : "";
+      if (/MYMEMORY WARNING/i.test(out)) throw new Error("mymemory quota");
+      out = decodeEntities(out).trim();
+      if (!out || !/[\uAC00-\uD7A3]/.test(out)) throw new Error("mymemory empty");
+      return out;
+    });
+  }
+  function translateZhToKo(text) {
+    text = String(text || "").trim();
+    if (!text) return Promise.resolve("");
+    if (zhCache[text]) return Promise.resolve(zhCache[text]);
+    var tries = [viaGtxZhKo, viaClients5ZhKo, viaMyMemoryZhKo];
+    var i = 0;
+    function next() {
+      if (i >= tries.length) return Promise.reject(new Error("all failed"));
+      var fn = tries[i++];
+      return fn(text).then(function (out) { zhCache[text] = out; return out; })
+        .catch(function () { return next(); });
+    }
+    return next();
+  }
+  function splitChunks(line, maxLen) {
+    if (line.length <= maxLen) return [line];
+    var parts = [], rest = line;
+    while (rest.length > maxLen) {
+      var cut = -1;
+      for (var i = Math.min(maxLen, rest.length - 1); i >= Math.floor(maxLen * 0.5); i--) {
+        if (/[。！？；，、.!?;,]/.test(rest.charAt(i))) { cut = i + 1; break; }
+      }
+      if (cut <= 0) cut = maxLen;
+      parts.push(rest.slice(0, cut)); rest = rest.slice(cut);
+    }
+    if (rest) parts.push(rest);
+    return parts;
+  }
+  function translateOneLine(line) {
+    var chunks = splitChunks(line, 350);
+    var out = [];
+    var i = 0;
+    function step() {
+      if (i >= chunks.length) return Promise.resolve(out.join(" ").replace(/\s{2,}/g, " ").trim());
+      var c = chunks[i++];
+      return translateZhToKo(c).then(function (t) { out.push(t); return step(); });
+    }
+    return step();
+  }
+
+  function setPhotoRowKo(idx) {
+    var item = photoResult.lines[idx];
+    if (!item) return;
+    var row = photoResultList.querySelector('.p-row[data-i="' + idx + '"]');
+    if (!row) return;
+    var koEl = row.querySelector(".p-ko");
+    if (!koEl) return;
+    koEl.classList.remove("pending");
+    if (item.ko) {
+      koEl.classList.remove("err");
+      koEl.textContent = item.ko;
+    } else {
+      koEl.classList.add("err");
+      koEl.textContent = "번역 실패 — '다시 번역'을 눌러 주세요";
+    }
+  }
+
+  function translatePhotoText(text) {
+    text = String(text || "").trim();
+    if (!text) { setPhotoStatus("번역할 중국어 글자가 없어요. 위 입력창에 중국어를 입력해 보세요.", "err"); return Promise.resolve(); }
+    if (photoTranslating) return Promise.resolve();
+    var lines = text.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!lines.length) return Promise.resolve();
+    if (lines.length > 40) lines = lines.slice(0, 40);
+    photoTranslating = true;
+    retranslateBtn.disabled = true;
+    retranslateBtn.textContent = "번역 중…";
+    photoResultCard.classList.remove("hidden");
+    photoResultList.innerHTML = "";
+    photoResultLabel.textContent = "한국어 번역 · 번역 중…";
+    photoResult = { lines: lines.map(function (zh) { return { zh: zh, ko: null }; }) };
+    photoResult.lines.forEach(function (item, idx) {
+      var row = document.createElement("div");
+      row.className = "p-row";
+      row.dataset.i = String(idx);
+      var ko = document.createElement("div");
+      ko.className = "p-ko pending";
+      ko.textContent = "번역 중…";
+      var zhRow = document.createElement("div");
+      zhRow.className = "p-zh-row";
+      var zh = document.createElement("span");
+      zh.className = "p-zh";
+      zh.textContent = item.zh;
+      zh.addEventListener("click", function () { speakPhotoText(item.zh); });
+      var sp = document.createElement("button");
+      sp.type = "button";
+      sp.className = "p-speak";
+      sp.setAttribute("aria-label", "원문 읽어주기");
+      sp.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#i-sound"></use></svg>';
+      sp.addEventListener("click", function (e) { e.stopPropagation(); speakPhotoText(item.zh); });
+      zhRow.appendChild(zh);
+      zhRow.appendChild(sp);
+      row.appendChild(ko);
+      row.appendChild(zhRow);
+      photoResultList.appendChild(row);
+    });
+    var done = 0, failed = 0, cursor = 0, active = 0, LIMIT = 3;
+    return new Promise(function (resolve) {
+      function pump() {
+        if (cursor >= photoResult.lines.length && active === 0) { resolve(); return; }
+        while (active < LIMIT && cursor < photoResult.lines.length) {
+          (function (idx) {
+            active++;
+            translateOneLine(photoResult.lines[idx].zh).then(function (ko) {
+              photoResult.lines[idx].ko = ko; done++;
+            }).catch(function () {
+              failed++;
+            }).then(function () {
+              setPhotoRowKo(idx);
+              active--; pump();
+            });
+          })(cursor++);
+        }
+      }
+      pump();
+    }).then(function () {
+      photoTranslating = false;
+      retranslateBtn.disabled = false;
+      retranslateBtn.textContent = "다시 번역";
+      photoResultLabel.textContent = "한국어 번역 · 원문을 누르면 읽어줘요";
+      if (failed && !done) setPhotoStatus("번역 서버에 연결하지 못했어요. 잠시 뒤 '다시 번역'을 눌러 주세요.", "err");
+      else if (failed) setPhotoStatus(failed + "줄은 번역하지 못했어요. '다시 번역'을 눌러 다시 해 보세요.", "err");
+      else setPhotoStatus("번역이 끝났어요! 원문을 누르면 중국어로 읽어줘요.", "ok");
+      if (!pOverlay.classList.contains("open")) renderPhotoOverlay();
+      try {
+        var rect = photoResultCard.getBoundingClientRect();
+        if (rect.top > window.innerHeight - 90) photoResultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (e) {}
+    });
+  }
+
+  // ── photo TTS (중국어 원문 읽어주기) ──────────────────────────────────────
+  var photoSpeaking = false;
+  function setPhotoSpeakUi(on) {
+    photoSpeaking = on;
+    photoSpeakBtn.classList.toggle("speaking", on);
+    pOvSpeak.classList.toggle("speaking", on);
+    photoSpeakLabel.textContent = on ? "읽는 중…" : "원문 읽어주기";
+    pOvSpeakLabel.textContent = on ? "읽는 중…" : "원문 읽어주기";
+  }
+  function stopPhotoSpeak() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (photoSpeaking) setPhotoSpeakUi(false);
+  }
+  function speakPhotoTexts(texts) {
+    texts = (texts || []).filter(Boolean);
+    if (!texts.length) { toast("먼저 사진에서 글자를 읽어 주세요"); return; }
+    if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance === "undefined") {
+      setPhotoStatus("이 브라우저는 읽어주기를 지원하지 않아요. 원문 크게 보기를 이용해 주세요.", "err");
+      return;
+    }
+    if (speaking) stopSpeaking();
+    if (photoSpeaking) stopPhotoSpeak();
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(texts.join("，"));
+      u.lang = "zh-TW";
+      u.rate = 0.9;
+      var v = pickZhVoice();
+      if (v) u.voice = v;
+      u.onstart = function () { setPhotoSpeakUi(true); };
+      u.onend = function () { setPhotoSpeakUi(false); };
+      u.onerror = function () {
+        setPhotoSpeakUi(false);
+        setPhotoStatus("음성을 재생하지 못했어요. 휴대폰 설정에서 '텍스트 음성 변환'을 확인해 주세요.", "err");
+      };
+      setPhotoSpeakUi(true);
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      setPhotoSpeakUi(false);
+      setPhotoStatus("음성을 재생하지 못했어요.", "err");
+    }
+  }
+  function speakPhotoText(zh) { if (zh) speakPhotoTexts([zh]); }
+  function speakPhotoAll() {
+    if (photoSpeaking) { stopPhotoSpeak(); return; }
+    speakPhotoTexts(photoResult.lines.map(function (l) { return l.zh; }));
+  }
+
+  function copyPhotoResult() {
+    var lines = photoResult.lines.filter(function (l) { return l.zh; });
+    if (!lines.length) { toast("복사할 번역이 없어요"); return; }
+    var text = lines.map(function (l) { return l.ko ? l.zh + " → " + l.ko : l.zh; }).join("\n");
+    var done = function () { toast("번역 결과를 복사했어요"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else toast("복사에 실패했어요");
+      } catch (e) { toast("복사에 실패했어요"); }
+    }
+  }
+
+  // ── photo overlay (원문 크게 보기) ────────────────────────────────────────
+  function renderPhotoOverlay() {
+    pOvBody.innerHTML = "";
+    photoResult.lines.forEach(function (l) {
+      var item = document.createElement("div");
+      item.className = "p-ov-item";
+      var zh = document.createElement("div");
+      zh.className = "p-ov-zh";
+      zh.textContent = l.zh;
+      item.appendChild(zh);
+      if (l.ko) {
+        var ko = document.createElement("div");
+        ko.className = "p-ov-ko";
+        ko.textContent = l.ko;
+        item.appendChild(ko);
+      }
+      item.addEventListener("click", function () { speakPhotoText(l.zh); });
+      pOvBody.appendChild(item);
+    });
+  }
+  function openPhotoOverlay() {
+    if (!photoResult.lines.length) { toast("먼저 사진에서 글자를 읽어 주세요"); return; }
+    renderPhotoOverlay();
+    pOvBody.scrollTop = 0;
+    pOverlay.classList.add("open");
+    pOverlay.setAttribute("aria-hidden", "false");
+  }
+  function closePhotoOverlay() {
+    pOverlay.classList.remove("open");
+    pOverlay.setAttribute("aria-hidden", "true");
+  }
+
+  // ── photo events ─────────────────────────────────────────────────────────
+  cameraBtn.addEventListener("click", function () { cameraInput.value = ""; cameraInput.click(); });
+  albumBtn.addEventListener("click", function () { albumInput.value = ""; albumInput.click(); });
+  cameraInput.addEventListener("change", function () { if (this.files && this.files[0]) handlePhotoFile(this.files[0]); });
+  albumInput.addEventListener("change", function () { if (this.files && this.files[0]) handlePhotoFile(this.files[0]); });
+  enhanceChk.addEventListener("change", function () { if (lastPhotoFile && !ocrBusy) runOcrForCurrentPhoto(); });
+  retryOcrBtn.addEventListener("click", function () { if (lastPhotoFile) runOcrForCurrentPhoto(); });
+  removePhotoBtn.addEventListener("click", function () {
+    if (ocrBusy) return;
+    if (photoSpeaking) stopPhotoSpeak();
+    lastPhotoFile = null; lastPreparedCanvas = null;
+    if (photoObjectUrl) { try { URL.revokeObjectURL(photoObjectUrl); } catch (e) {} photoObjectUrl = null; }
+    photoPreview.removeAttribute("src");
+    previewCard.classList.add("hidden");
+    ocrCard.classList.add("hidden");
+    photoResultCard.classList.add("hidden");
+    photoResultList.innerHTML = "";
+    photoResult = { lines: [] };
+    ocrText.value = "";
+    photoRetryRow.classList.add("hidden");
+    showPhotoProgress(false);
+    setPhotoStatus("");
+    closePhotoOverlay();
+  });
+  retranslateBtn.addEventListener("click", function () { translatePhotoText(ocrText.value); });
+  ocrText.addEventListener("input", autoGrowOcr);
+  ocrClearBtn.addEventListener("click", function () { ocrText.value = ""; autoGrowOcr(); setPhotoStatus(""); ocrText.focus(); });
+  photoSpeakBtn.addEventListener("click", speakPhotoAll);
+  pOvSpeak.addEventListener("click", speakPhotoAll);
+  photoCopyBtn.addEventListener("click", copyPhotoResult);
+  photoShowBtn.addEventListener("click", openPhotoOverlay);
+  pOvClose.addEventListener("click", closePhotoOverlay);
+  pOvDone.addEventListener("click", closePhotoOverlay);
+
+  // ── service worker (+ 새 버전이 준비되면 새로고침 안내) ────────────────────
   if ("serviceWorker" in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadController) {
+        hadController = false;
+        updateBar.classList.add("show");
+      }
+    });
+    updateBar.addEventListener("click", function () { location.reload(); });
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("./sw.js").catch(function () {});
     });
   }
+
+  // ── 시작 모드 복원 (홈 화면 바로가기 ?mode=photo 포함) ────────────────────
+  (function () {
+    var start = "voice";
+    try {
+      var q = (location.search || "") + " " + (location.hash || "");
+      if (/photo/i.test(q)) start = "photo";
+      else start = localStorage.getItem(MODE_KEY) || "voice";
+    } catch (e) {}
+    setMode(start);
+  })();
 
   // ── restore last ─────────────────────────────────────────────────────────
   try {
