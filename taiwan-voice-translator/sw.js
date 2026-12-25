@@ -2,7 +2,7 @@
  * 앱 셸은 캐시 우선(오프라인에서도 열리고 자주 쓰는 말 사용 가능),
  * 번역 API 등 외부 요청은 그대로 네트워크로 보냄(네트워크 우선).
  */
-const CACHE = 'taiwan-voice-translator-v4';
+const CACHE = 'taiwan-voice-translator-v5';
 const SHELL = [
   './',
   './index.html',
@@ -10,7 +10,8 @@ const SHELL = [
   './icon-192.png',
   './icon-512.png',
   './vendor/pinyin-pro.js',
-  './vendor/trad2simp.js'
+  './vendor/trad2simp.js',
+  './worker/src/vision.js'
 ];
 
 self.addEventListener('install', (event) => {

@@ -448,6 +448,28 @@
   .photo-result-actions { flex-wrap: nowrap; gap: 6px; }
   .photo-result-actions .btn { flex: 1 1 0; padding: 0 6px; font-size: 13px; min-height: 48px; white-space: nowrap; gap: 4px; }
   .photo-result-actions .btn .glyph { width: 16px; height: 16px; flex: 0 0 auto; }
+
+  /* v5: AI 사진 번역 · 주문 문장 · 단어장 */
+  .ai-bar {
+    appearance: none; border: 0; width: 100%; text-align: left; cursor: pointer;
+    background: var(--blue-soft); color: var(--blue); border-radius: var(--radius-part);
+    min-height: 44px; padding: 10px 13px; margin-bottom: 10px; font-size: 13px; font-weight: 700; line-height: 1.45;
+  }
+  .ai-bar.on { background: var(--fill); color: var(--quiet); }
+  .p-price { font-size: 15px; font-weight: 800; color: #BFDBFE; line-height: 1.6; flex: 0 0 auto; max-width: 40%; }
+  .p-note { font-size: 13.5px; color: rgb(255 255 255 / .82); line-height: 1.5; margin-top: 5px; word-break: keep-all; }
+  .p-unsure { font-size: 12.5px; color: #FCD34D; font-weight: 700; line-height: 1.45; margin-top: 5px; }
+  .p-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .p-acts .mini-btn { min-height: 40px; padding: 0 12px; font-size: 13px; }
+  .p-acts .mini-btn.on { background: #FFFFFF; color: #111214; }
+  .photo-retry-row { display: flex; flex-direction: column; gap: 8px; }
+  .ai-input {
+    appearance: none; width: 100%; border: 0; border-radius: var(--radius-part); min-height: 50px;
+    background: var(--fill); color: var(--text); font: inherit; font-size: 16px; padding: 0 14px; outline: none; margin-bottom: 8px;
+  }
+  .ai-input:focus { box-shadow: 0 0 0 2px var(--blue); }
+  .ai-label { display: block; font-size: 13px; font-weight: 800; margin: 14px 2px 6px; }
+  .guide-text a { color: var(--blue); font-weight: 800; }
 </style>
 </head>
 <body>
@@ -549,8 +571,9 @@
       </div>
       <div class="photo-info hidden" id="photoInfo">
         <div>세로 글씨보다 가로로 바짝 찍으면 더 잘 읽혀요.</div>
-        <div>사진은 서버로 보내지 않아요. 이 휴대폰 안에서 글자를 읽고, 읽어 낸 중국어 글자만 한국어 번역을 위해 구글 번역으로 보내요.</div>
+        <div id="photoPrivacy"></div>
       </div>
+      <button class="ai-bar" id="aiBar" type="button"></button>
       <div class="photo-btns">
         <button class="photo-big-btn" id="cameraBtn" type="button">
           <svg class="glyph" aria-hidden="true"><use href="#i-camera"></use></svg>
@@ -606,6 +629,7 @@
       <div class="photo-retry-row hidden" id="photoRetryRow">
         <button class="btn btn-fill" id="reselectBtn" type="button">영역 다시 고르기</button>
         <button class="btn btn-key" id="retryOcrBtn" type="button">다시 시도</button>
+        <button class="btn btn-fill hidden" id="basicOcrBtn" type="button">기본 인식으로 읽기 (덜 정확해요)</button>
       </div>
     </div>
 
@@ -652,6 +676,14 @@
           <span>새 사진 찍기</span>
         </button>
       </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="section-title">⭐ 내 단어장</h2>
+        <button class="chip" id="clearWordsBtn" type="button">전체 비우기</button>
+      </div>
+      <div class="phrase-list" id="wordList"></div>
     </div>
   </div>
   <div class="footer-note">주소만 알면 누구나 로그인 없이 쓸 수 있어요 · 공유해도 좋아요</div>
@@ -725,6 +757,35 @@
         <div class="guide-note">로그인이나 가입은 필요 없어요. 주소만 있으면 바로 쓸 수 있어요.</div>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="sheet-back" id="aiSheetBack" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="aiSheetTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="aiSheetTitle">정확한 AI 번역 설정</h2>
+      <button class="sheet-close" id="aiSheetClose" type="button" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="guide">
+      <div class="guide-item">
+        <div class="guide-os">Gemini 키로 바로 쓰기 (무료, 약 2분)</div>
+        <div class="guide-text">1. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에 구글 계정으로 로그인<br>2. <b>API 키 만들기</b>(Create API key)를 눌러 키 복사<br>3. 아래 칸에 붙여 넣고 <b>저장하고 확인</b></div>
+        <div class="guide-note">키는 이 휴대폰에만 저장돼요. 다른 사람에게 보내지 마세요.</div>
+      </div>
+      <div class="guide-item">
+        <div class="guide-os">일행과 함께 쓰는 번역 서버가 있다면</div>
+        <div class="guide-text">키 대신 <b>https://</b>로 시작하는 서버 주소를 넣으세요.</div>
+      </div>
+    </div>
+    <label class="ai-label" for="aiInput">Gemini 키 또는 서버 주소</label>
+    <input class="ai-input" id="aiInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="input-row">
+      <button class="btn btn-fill" id="aiOffBtn" type="button">끄기</button>
+      <button class="btn btn-key" id="aiSaveBtn" type="button">저장하고 확인</button>
+    </div>
+    <div class="photo-status" id="aiStatus" role="status" aria-live="polite"></div>
   </div>
 </div>
 
@@ -805,6 +866,9 @@
   var ocrClearBtn = $("ocrClearBtn"), retranslateBtn = $("retranslateBtn");
   var photoResultCard = $("photoResultCard"), photoResultList = $("photoResultList"), photoResultLabel = $("photoResultLabel");
   var photoSpeakBtn = $("photoSpeakBtn"), photoSpeakLabel = $("photoSpeakLabel"), photoCopyBtn = $("photoCopyBtn"), photoShowBtn = $("photoShowBtn");
+  var aiBar = $("aiBar"), photoPrivacy = $("photoPrivacy"), basicOcrBtn = $("basicOcrBtn");
+  var aiSheetBack = $("aiSheetBack"), aiSheetClose = $("aiSheetClose"), aiInput = $("aiInput"), aiSaveBtn = $("aiSaveBtn"), aiOffBtn = $("aiOffBtn"), aiStatus = $("aiStatus");
+  var wordList = $("wordList"), clearWordsBtn = $("clearWordsBtn");
   var pOverlay = $("pOverlay"), pOvBody = $("pOvBody"), pOvClose = $("pOvClose"), pOvDone = $("pOvDone"), pOvSpeak = $("pOvSpeak"), pOvSpeakLabel = $("pOvSpeakLabel");
 
   var current = { ko: "봉투는 필요 없어요, 감사합니다.", zh: "不用袋子，謝謝。", pinyin: "Bùyòng dàizi, xièxie.", reading: "부용 따이즈, 시에시에." };
@@ -1481,7 +1545,7 @@
     setMode("photo");
   });
 
-  // ── photo mode: 사진 → 영역 선택(크롭) → OCR(브라우저 안 Tesseract.js) → 한국어 번역 ──
+  // ── photo mode: 사진 → 영역 선택(크롭) → AI 번역, 또는 기본 인식(Tesseract.js) → 한국어 번역 ──
   var TESS_VER = "5.1.1";
   var TESS_CORE_VER = "5.1.1";
   // 1순위: 빠른 번체 중국어 모델(약 1.7MB) / 2순위: CDN이 다를 때 대비
@@ -1578,7 +1642,7 @@
   // 장변 1600px 이하로 줄이고 EXIF 회전을 반영한 원본(색 그대로) 캔버스
   function prepareSourceCanvas(file) {
     return new Promise(function (resolve, reject) {
-      var MAX = 1600;
+      var MAX = 3200; // 메뉴판 전체를 찍고 일부만 골라도 획이 뭉개지지 않게
       function fromBitmap(bmp) {
         var w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
         if (!w || !h) { reject(new Error("bad image")); return; }
@@ -1811,7 +1875,7 @@
     if (h < 120 || w < 120) scale = 3;
     else if (h < 200) scale = 2;
     var maxDim = Math.max(w, h) * scale;
-    if (maxDim > 2600) scale = Math.max(1, scale * 2600 / maxDim);
+    if (maxDim > 2600) scale = scale * 2600 / maxDim;
     var sw = Math.max(1, Math.round(w * scale)), sh = Math.max(1, Math.round(h * scale));
     var work = document.createElement("canvas");
     work.width = sw; work.height = sh;
@@ -1865,6 +1929,7 @@
     ocrCard.classList.add("hidden");
     photoRetryRow.classList.add("hidden");
     showPhotoProgress(false);
+    basicOcrBtn.classList.add("hidden");
     previewCard.classList.add("hidden");
     photoStatus.textContent = "";
     cropCard.classList.remove("hidden");
@@ -1916,11 +1981,12 @@
     });
   }
 
-  function runOcrForRegion(kind) {
-    if (!sourceCanvas || ocrBusy) return;
+  function runOcrForRegion(kind, basic) {
+    if (!sourceCanvas || ocrBusy || photoTranslating) return;
     if (kind !== "whole") kind = "crop";
     lastCropKind = kind;
     ocrBusy = true;
+    basicOcrBtn.classList.add("hidden");
     photoRetryRow.classList.add("hidden");
     ocrCard.classList.add("hidden");
     photoResultCard.classList.add("hidden");
@@ -1934,6 +2000,7 @@
     setPhotoStatus("사진을 준비하고 있어요…");
 
     var colorCrop = kind === "whole" ? wholeCanvas() : extractCropCanvas();
+    if (aiConf && !basic) { runAiForRegion(kind, colorCrop); return; }
     var ocrImage = buildOcrCanvas(colorCrop);
     var psm = choosePsm(kind);
 
@@ -2020,6 +2087,287 @@
       return out;
     });
   }
+  // ── AI 사진 번역 (엔진: worker/src/vision.js) ─────────────────────────────
+  var AI_KEY = "tvt_ai_v1";
+  var AI_ERR = {
+    bad_key: "Gemini 키가 맞지 않아요. 설정에서 키를 다시 붙여 넣어 주세요.",
+    bad_key_server: "번역 서버에 넣은 Gemini 키가 맞지 않아요. 서버의 키를 바꿔 주세요.",
+    no_key: "번역 서버에 Gemini 키가 아직 없어요.",
+    location: "지금 연결된 지역에서는 Gemini를 쓸 수 없어요. VPN이 켜져 있으면 끄고 다시 해 보세요.",
+    location_server: "번역 서버가 있는 지역에서 Gemini가 막혔어요. 설정에서 서버 주소 대신 Gemini 키를 넣어 주세요.",
+    quota: "무료 사용 한도가 찼어요. 1분쯤 뒤에 다시 해 보고, 계속 안 되면 내일 다시 쓸 수 있어요.",
+    too_many: "너무 빨리 여러 번 눌렀어요. 1분 뒤에 다시 해 주세요.",
+    too_large: "사진이 너무 커요. 번역할 부분만 네모로 골라 주세요.",
+    forbidden: "이 주소에서는 번역 서버를 쓸 수 없게 되어 있어요.",
+    not_server: "번역 서버 주소가 아니에요. 주소를 다시 확인해 주세요.",
+    network: "인터넷이나 번역 서버에 연결하지 못했어요. 연결을 확인하고 다시 해 주세요.",
+    busy: "AI가 지금 답하지 못했어요. 잠시 뒤 다시 해 주세요."
+  };
+  var aiConf = null;
+  try { aiConf = parseAiConf(localStorage.getItem(AI_KEY)); } catch (e) {}
+
+  function parseAiConf(v) {
+    v = String(v || "").trim();
+    if (/^https:\/\/[^\s\/]+\.[^\s]+$/i.test(v)) return { server: v.replace(/\/+$/, "").replace(/\/translate$/, "") };
+    if (/^[A-Za-z0-9._\-]{20,}$/.test(v)) return { key: v };
+    return null;
+  }
+  function aiError(code) { var e = new Error(code); e.code = code; return e; }
+  function aiMessage(e, conf) {
+    var code = e && e.code;
+    if (conf && conf.server && AI_ERR[code + "_server"]) code += "_server";
+    return AI_ERR[code] || AI_ERR.busy;
+  }
+  function callAi(input, conf) {
+    if (conf.key) {
+      return import("./worker/src/vision.js").catch(function () { throw aiError("network"); })
+        .then(function (m) { return m.translate(input, { key: conf.key }); });
+    }
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 95000);
+    return fetch(conf.server + "/translate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(input),
+      signal: ctrl.signal
+    }).catch(function () { throw aiError("network"); }).then(function (r) {
+      return r.json().catch(function () { throw aiError("not_server"); }).then(function (d) {
+        if (!r.ok) throw aiError(d && d.error === "not_found" ? "not_server" : d && d.error);
+        if (!d || !Array.isArray(d.items)) throw aiError("not_server");
+        return d;
+      });
+    }).then(function (d) { clearTimeout(timer); return d; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function canvasToAiImage(canvas) {
+    var c = canvas, max = 3072, sc = Math.min(1, max / Math.max(canvas.width, canvas.height));
+    if (sc < 1) {
+      c = document.createElement("canvas");
+      c.width = Math.round(canvas.width * sc); c.height = Math.round(canvas.height * sc);
+      c.getContext("2d").drawImage(canvas, 0, 0, c.width, c.height);
+    }
+    return { image: { mime: "image/jpeg", data: c.toDataURL("image/jpeg", 0.92).split(",")[1] } };
+  }
+
+  function runAiForRegion(kind, colorCrop) {
+    var conf = aiConf;
+    setPhotoProgress(null, "AI가 글자를 하나씩 읽고 있어요…");
+    setPhotoStatus("");
+    var slow = setTimeout(function () { setPhotoProgress(null, "조금 더 걸리고 있어요. 글자가 많으면 1분쯤 걸릴 수 있어요…"); }, 12000);
+    function finish() {
+      clearTimeout(slow);
+      showPhotoProgress(false);
+      ocrBusy = false;
+      setPhotoBusyUi(false);
+    }
+    callAi(canvasToAiImage(colorCrop), conf).then(function (out) {
+      finish();
+      if (!out.items.length) {
+        ocrText.value = "";
+        setPhotoStatus("글자를 찾지 못했어요. 글자가 크고 또렷하게 보이도록 다시 고르거나 찍어 보세요.", "err");
+        photoRetryRow.classList.remove("hidden");
+        return;
+      }
+      showThumb(kind === "crop" ? colorCrop : null);
+      showAiItems(out.items);
+      ocrText.value = photoResult.lines.map(function (l) { return l.src; }).join("\n");
+      autoGrowOcr();
+    }).catch(function (e) {
+      finish();
+      setPhotoStatus(aiMessage(e, conf), "err");
+      photoRetryRow.classList.remove("hidden");
+      basicOcrBtn.classList.remove("hidden");
+    });
+  }
+  function showAiItems(items) {
+    photoResult = {
+      lines: items.map(function (it) {
+        return {
+          zh: it.zh, ko: it.ko, note: it.note, price: it.price, sure: it.sure, menu: it.kind === "menu",
+          src: it.zh + (it.price ? " " + it.price : "")
+        };
+      })
+    };
+    photoResultList.innerHTML = "";
+    photoResult.lines.forEach(function (item, idx) {
+      photoResultList.appendChild(buildPhotoRow(item, idx));
+      setPhotoRowKo(idx);
+    });
+    photoResultCard.classList.remove("hidden");
+    setPhotoStatus("");
+    if (photoRetryRow.classList.contains("hidden")) previewCard.classList.add("hidden");
+    scrollToEl(photoResultCard);
+  }
+  function retranslateText(text) {
+    text = String(text || "").trim();
+    if (!aiConf || !text) { translatePhotoText(text); return; }
+    if (photoTranslating) return;
+    var conf = aiConf;
+    photoTranslating = true;
+    retranslateBtn.disabled = true;
+    retranslateBtn.textContent = "번역 중…";
+    setPhotoStatus("AI가 다시 번역하고 있어요…");
+    callAi({ text: text }, conf).then(function (out) {
+      if (!out.items.length) throw aiError("busy");
+      showAiItems(out.items);
+    }).catch(function (e) {
+      setPhotoStatus(aiMessage(e, conf), "err");
+    }).then(function () {
+      photoTranslating = false;
+      retranslateBtn.disabled = false;
+      retranslateBtn.textContent = "다시 번역";
+    });
+  }
+
+  // AI 설정 화면
+  function renderAiState() {
+    aiBar.classList.toggle("on", !!aiConf);
+    aiBar.textContent = aiConf ? "✓ 정확한 AI 번역 사용 중 · 설정" : "정확한 AI 번역 켜기 › 지금은 기본 인식이라 한자를 잘못 읽을 수 있어요";
+    photoPrivacy.textContent = !aiConf
+      ? "사진은 서버로 보내지 않아요. 이 휴대폰 안에서 글자를 읽고, 읽어 낸 중국어 글자만 한국어 번역을 위해 구글 번역으로 보내요."
+      : "고른 부분의 사진을 " + (aiConf.server ? "번역 서버를 거쳐 " : "") + "구글 Gemini로 보내 번역해요. 무료 키로 쓰면 구글이 사진을 서비스 개선에 쓸 수 있으니 여권·카드·얼굴은 찍지 마세요.";
+    aiOffBtn.disabled = !aiConf;
+  }
+  function openAiSheet(prefill) {
+    aiInput.value = prefill || "";
+    aiInput.type = prefill ? "text" : "password";
+    aiInput.placeholder = aiConf ? "저장되어 있어요. 바꿀 때만 넣으세요" : "여기에 붙여 넣기";
+    aiStatus.textContent = prefill ? "공유받은 서버 주소예요. 아는 사람이 보낸 것이 맞으면 저장해 주세요. 고른 사진이 이 서버로 전송돼요." : "";
+    aiStatus.className = "photo-status";
+    aiSheetBack.classList.add("open");
+    aiSheetBack.setAttribute("aria-hidden", "false");
+  }
+  function closeAiSheet() {
+    aiSheetBack.classList.remove("open");
+    aiSheetBack.setAttribute("aria-hidden", "true");
+    aiInput.value = "";
+  }
+  function setAiStatus(msg, cls) { aiStatus.textContent = msg; aiStatus.className = "photo-status" + (cls ? " " + cls : ""); }
+  function saveAi() {
+    var v = aiInput.value.trim();
+    var conf = v ? parseAiConf(v) : aiConf;
+    if (!conf) { setAiStatus("Gemini 키나 https://로 시작하는 서버 주소를 넣어 주세요.", "err"); return; }
+    aiSaveBtn.disabled = true;
+    aiOffBtn.disabled = true;
+    setAiStatus("珍珠奶茶를 번역해 보며 확인하고 있어요…");
+    callAi({ text: "珍珠奶茶" }, conf).then(function (out) {
+      if (!out.items.length) throw aiError("busy");
+      if (v) { try { localStorage.setItem(AI_KEY, v); } catch (e) {} }
+      aiConf = conf;
+      aiInput.value = "";
+      setAiStatus("연결됐어요. 珍珠奶茶 → " + out.items[0].ko, "ok");
+    }).catch(function (e) {
+      setAiStatus(aiMessage(e, conf) + (v ? " 아직 저장하지 않았어요." : ""), "err");
+    }).then(function () {
+      aiSaveBtn.disabled = false;
+      renderAiState();
+    });
+  }
+  aiBar.addEventListener("click", function () { openAiSheet(); });
+  aiSheetClose.addEventListener("click", closeAiSheet);
+  aiSheetBack.addEventListener("click", function (e) { if (e.target === aiSheetBack) closeAiSheet(); });
+  aiSaveBtn.addEventListener("click", saveAi);
+  aiOffBtn.addEventListener("click", function () {
+    try { localStorage.removeItem(AI_KEY); } catch (e) {}
+    aiConf = null;
+    renderAiState();
+    closeAiSheet();
+    toast("AI 번역을 껐어요");
+  });
+  basicOcrBtn.addEventListener("click", function () { runOcrForRegion(lastCropKind, true); });
+  renderAiState();
+
+  // ── 단어장 (이 휴대폰에만 저장) ───────────────────────────────────────────
+  var WORDS_KEY = "tvt_words_v1", WORDS_MAX = 200;
+  function readWords() {
+    try { var a = JSON.parse(localStorage.getItem(WORDS_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function writeWords(arr) {
+    try { localStorage.setItem(WORDS_KEY, JSON.stringify(arr)); return true; } catch (e) { toast("저장 공간이 부족해요"); return false; }
+  }
+  function hasWord(zh) { return readWords().some(function (w) { return w.zh === zh; }); }
+  function toggleWord(item) {
+    var arr = readWords(), had = hasWord(item.zh);
+    if (had) arr = arr.filter(function (w) { return w.zh !== item.zh; });
+    else {
+      if (arr.length >= WORDS_MAX) { toast("단어장이 가득 찼어요 (" + WORDS_MAX + "개)"); return; }
+      arr.unshift({ zh: item.zh, ko: item.ko, note: item.note || "", price: item.price || "", menu: !!item.menu });
+    }
+    if (writeWords(arr)) { renderWords(); toast(had ? "단어장에서 뺐어요" : "단어장에 담았어요"); }
+  }
+  function syncWordButtons() {
+    photoResultList.querySelectorAll(".p-row").forEach(function (row) {
+      var item = photoResult.lines[+row.dataset.i], b = row.querySelector(".p-save");
+      if (item && b) setSaveButton(b, hasWord(item.zh));
+    });
+  }
+  function setSaveButton(b, on) {
+    b.classList.toggle("on", on);
+    b.textContent = on ? "★ 담음" : "☆ 단어장";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function renderWords() {
+    var arr = readWords();
+    wordList.innerHTML = "";
+    clearWordsBtn.classList.toggle("hidden", !arr.length);
+    if (!arr.length) {
+      var note = document.createElement("div");
+      note.className = "empty-note";
+      note.textContent = "번역 결과에서 ☆ 단어장을 누르면 여기에 모여요. 인터넷이 없어도 볼 수 있어요.";
+      wordList.appendChild(note);
+    }
+    arr.forEach(function (w) {
+      var row = document.createElement("div");
+      row.className = "history-row";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "phrase-row";
+      [["phrase-ko", w.ko + (w.price ? " · " + w.price : "")], ["phrase-zh", w.zh], ["phrase-zh", w.note]].forEach(function (p) {
+        if (!p[1]) return;
+        var d = document.createElement("div");
+        d.className = p[0]; d.textContent = p[1];
+        btn.appendChild(d);
+      });
+      btn.addEventListener("click", function () {
+        if (w.menu) showOrder(w, ORDER[0]); else showBig(w.ko, w.zh);
+      });
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "icon-btn";
+      del.setAttribute("aria-label", "단어장에서 빼기");
+      del.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#i-trash"></use></svg>';
+      del.addEventListener("click", function () { toggleWord(w); });
+      row.appendChild(btn);
+      row.appendChild(del);
+      wordList.appendChild(row);
+    });
+    syncWordButtons();
+  }
+  clearWordsBtn.addEventListener("click", function () {
+    if (!clearWordsBtn.dataset.sure) {
+      clearWordsBtn.dataset.sure = "1";
+      clearWordsBtn.textContent = "한 번 더 누르면 비워요";
+      setTimeout(resetClear, 3000);
+      return;
+    }
+    resetClear();
+    if (writeWords([])) { renderWords(); toast("단어장을 비웠어요"); }
+  });
+  function resetClear() { delete clearWordsBtn.dataset.sure; clearWordsBtn.textContent = "전체 비우기"; }
+
+  // ── 주문 문장 바로 보기 ───────────────────────────────────────────────────
+  var ORDER = [
+    { label: "이거 주세요", ko: " 주세요.", zh: function (m) { return "我要點「" + m + "」，謝謝。"; } },
+    { label: "맵지 않게", ko: " 주세요. 맵지 않게 해 주세요.", zh: function (m) { return "我要點「" + m + "」，請不要做辣的，謝謝。"; } },
+    { label: "포장해 주세요", ko: " 주세요. 포장할게요.", zh: function (m) { return "我要點「" + m + "」，要外帶，謝謝。"; } }
+  ];
+  function showBig(ko, zh) {
+    stopPhotoSpeak();
+    var py = toPinyin(zh);
+    showCurrent({ ko: ko, zh: zh, pinyin: py, reading: pinyinToKorean(py) }, false);
+    openOverlay();
+  }
+  function showOrder(item, order) { showBig(item.ko + order.ko, order.zh(item.zh)); }
+
   function translateZhToKo(text) {
     text = String(text || "").trim();
     if (!text) return Promise.resolve("");
@@ -2085,7 +2433,7 @@
     if (row) row.remove();
     var ls = ocrText.value.split("\n");
     for (var i = 0; i < ls.length; i++) {
-      if (ls[i].trim() === item.zh) { ls.splice(i, 1); break; }
+      if (ls[i].trim() === (item.src || item.zh)) { ls.splice(i, 1); break; }
     }
     ocrText.value = ls.join("\n");
     autoGrowOcr();
@@ -2099,6 +2447,51 @@
     } else if (left && old) {
       old.remove();
     }
+  }
+
+  function buildPhotoRow(item, idx) {
+    function el(cls, text) {
+      var d = document.createElement("div");
+      d.className = cls;
+      if (text != null) d.textContent = text;
+      return d;
+    }
+    function action(cls, label, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mini-btn" + cls;
+      b.textContent = label;
+      b.addEventListener("click", fn);
+      acts.appendChild(b);
+      return b;
+    }
+    var row = el("p-row");
+    row.dataset.i = String(idx);
+    var head = el("p-row-head");
+    head.appendChild(el("p-ko pending", "번역 중…"));
+    if (item.price) head.appendChild(el("p-price", item.price));
+    var del = document.createElement("button");
+    del.type = "button";
+    del.className = "p-del";
+    del.setAttribute("aria-label", "이 줄 빼기");
+    del.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#i-x"></use></svg>';
+    del.addEventListener("click", function (e) { e.stopPropagation(); removePhotoLine(idx); });
+    head.appendChild(del);
+    row.appendChild(head);
+    var zh = el("p-zh", item.zh);
+    zh.addEventListener("click", function () { speakPhotoText(item.zh); });
+    row.appendChild(zh);
+    if (item.note) row.appendChild(el("p-note", item.note));
+    if (item.sure === false) row.appendChild(el("p-unsure", "글자가 흐려서 틀릴 수 있어요. 더 가까이 찍어 확인해 보세요."));
+    var acts = el("p-acts");
+    if (item.menu) {
+      ORDER.forEach(function (o) { action("", o.label, function () { showOrder(item, o); }); });
+    }
+    setSaveButton(action(" p-save", "", function () {
+      if (item.ko) toggleWord(item); else toast("번역이 끝나면 담을 수 있어요");
+    }), hasWord(item.zh));
+    row.appendChild(acts);
+    return row;
   }
 
   function translatePhotoText(text) {
@@ -2116,29 +2509,7 @@
     photoResultLabel.textContent = "한국어 번역";
     photoResult = { lines: lines.map(function (zh) { return { zh: zh, ko: null }; }) };
     photoResult.lines.forEach(function (item, idx) {
-      var row = document.createElement("div");
-      row.className = "p-row";
-      row.dataset.i = String(idx);
-      var head = document.createElement("div");
-      head.className = "p-row-head";
-      var ko = document.createElement("div");
-      ko.className = "p-ko pending";
-      ko.textContent = "번역 중…";
-      var del = document.createElement("button");
-      del.type = "button";
-      del.className = "p-del";
-      del.setAttribute("aria-label", "이 줄 빼기");
-      del.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#i-x"></use></svg>';
-      del.addEventListener("click", function (e) { e.stopPropagation(); removePhotoLine(idx); });
-      head.appendChild(ko);
-      head.appendChild(del);
-      var zh = document.createElement("div");
-      zh.className = "p-zh";
-      zh.textContent = item.zh;
-      zh.addEventListener("click", function () { speakPhotoText(item.zh); });
-      row.appendChild(head);
-      row.appendChild(zh);
-      photoResultList.appendChild(row);
+      photoResultList.appendChild(buildPhotoRow(item, idx));
     });
     var done = 0, failed = 0, cursor = 0, active = 0, LIMIT = 3;
     return new Promise(function (resolve) {
@@ -2229,7 +2600,7 @@
   function copyPhotoResult() {
     var lines = visiblePhotoLines();
     if (!lines.length) { toast("복사할 번역이 없어요"); return; }
-    var text = lines.map(function (l) { return l.ko ? l.zh + " → " + l.ko : l.zh; }).join("\n");
+    var text = lines.map(function (l) { return (l.src || l.zh) + (l.ko ? " → " + l.ko : "") + (l.note ? "\n  " + l.note : ""); }).join("\n");
     var done = function () { toast("번역 결과를 복사했어요"); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(fallback);
@@ -2305,7 +2676,7 @@
     if (show) { autoGrowOcr(); scrollToEl(ocrCard); setTimeout(function () { try { ocrText.focus(); } catch (e) {} }, 250); }
   });
   ocrCloseBtn.addEventListener("click", function () { ocrCard.classList.add("hidden"); });
-  retranslateBtn.addEventListener("click", function () { translatePhotoText(ocrText.value); });
+  retranslateBtn.addEventListener("click", function () { retranslateText(ocrText.value); });
   ocrText.addEventListener("input", autoGrowOcr);
   ocrClearBtn.addEventListener("click", function () { ocrText.value = ""; autoGrowOcr(); setPhotoStatus(""); ocrText.focus(); });
   photoSpeakBtn.addEventListener("click", speakPhotoAll);
@@ -2338,6 +2709,13 @@
       if (/photo/i.test(q)) start = "photo";
       else start = localStorage.getItem(MODE_KEY) || "voice";
     } catch (e) {}
+    // 일행에게 받은 링크 (#server=https://…): 확인하고 저장하도록 설정 화면만 열어 줌
+    var shared = /^#server=(.+)$/.exec(location.hash || "");
+    if (shared) {
+      start = "photo";
+      try { openAiSheet(decodeURIComponent(shared[1])); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
     setMode(start);
   })();
 
@@ -2356,6 +2734,7 @@
   renderCats();
   renderPhrases();
   renderHistory();
+  renderWords();
 })();
 </script>
 </body>

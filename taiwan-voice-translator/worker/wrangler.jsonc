@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "taiwan-photo-translate",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Gemini는 홍콩에서 막혀 있는데, 대만에서 접속하면 홍콩 쪽 서버로 연결될 수 있어 실행 위치를 미국으로 고정합니다.
+  "placement": { "region": "gcp:us-east4" },
+  "observability": { "enabled": true },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://dreamseedu-u.github.io"
+  },
+  // 한 사람이 1분에 15번까지
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "7301", "simple": { "limit": 15, "period": 60 } }
+  ]
+}
