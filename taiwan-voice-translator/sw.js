@@ -2,7 +2,10 @@
  * 앱 셸은 캐시 우선(오프라인에서도 열리고 자주 쓰는 말 사용 가능),
  * 번역 API 등 외부 요청은 그대로 네트워크로 보냄(네트워크 우선).
  */
-const CACHE = 'taiwan-voice-translator-v5';
+const CACHE = 'taiwan-voice-translator-v6';
+// 글자 인식 파일(약 28MB)은 앱을 고쳐도 다시 받지 않게 따로 둠. 파일을 바꿀 때만 이름을 올릴 것
+const OCR_CACHE = 'taiwan-voice-translator-ocr-1';
+const OCR_FILES = /\/ocr\/(det\.onnx|rec\.onnx|keys\.txt|ort[^/]*)$/;
 const SHELL = [
   './',
   './index.html',
@@ -11,7 +14,8 @@ const SHELL = [
   './icon-512.png',
   './vendor/pinyin-pro.js',
   './vendor/trad2simp.js',
-  './worker/src/vision.js'
+  './menu.js',
+  './ocr/ocr.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -23,7 +27,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE && k !== OCR_CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -49,6 +53,17 @@ self.addEventListener('fetch', (event) => {
         }).catch(() => cached || caches.match('./'));
         return cached || fresh;
       })
+    );
+    return;
+  }
+
+  // 글자 인식 파일: 한 번 받으면 계속 그대로 씀
+  if (OCR_FILES.test(url.pathname)) {
+    event.respondWith(
+      caches.open(OCR_CACHE).then((c) => c.match(req).then((cached) => cached || fetch(req).then((res) => {
+        if (res.status === 200) event.waitUntil(c.put(req, res.clone()).catch(() => {}));
+        return res;
+      })))
     );
     return;
   }
